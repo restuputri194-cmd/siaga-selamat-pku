@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siaga Selamat PKU Gombong</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#f7f7f7;
+      color:#222;
+      line-height:1.7;
+    }
+
+    header{
+      background:#0d5b43;
+      color:white;
+      padding:18px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .logo img{
+      width:65px;
+    }
+
+    .logo-text h1{
+      font-size:1.2rem;
+      font-weight:700;
+      line-height:1.2;
+    }
+
+    .logo-text p{
+      font-size:0.8rem;
+      color:#ffd34d;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:28px;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:white;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#ffd34d;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:70px 8%;
+      background:linear-gradient(rgba(13,91,67,0.88),rgba(13,91,67,0.88)), url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      color:white;
+      gap:50px;
+      flex-wrap:wrap;
+    }
+
+    .hero-text{
+      flex:1;
+      min-width:320px;
+    }
+
+    .hero-text h2{
+      font-size:4rem;
+      line-height:1;
+      font-weight:800;
+      margin-bottom:20px;
+    }
+
+    .hero-text span{
+      color:#ffd34d;
+    }
+
+    .hero-text p{
+      font-size:1.1rem;
+      max-width:650px;
+      margin-bottom:30px;
+    }
+
+    .btn-group{
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      background:#ffd34d;
+      color:#0d5b43;
+      padding:14px 26px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:translateY(-3px);
+      background:white;
+    }
+
+    .hero-image img{
+      width:420px;
+      max-width:100%;
+      border-radius:25px;
+      box-shadow:0 10px 35px rgba(0,0,0,0.25);
+    }
+
+    section{
+      padding:90px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      color:#0d5b43;
+      font-size:2.4rem;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#666;
+    }
+
+    .about-container{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .about-container img{
+      width:100%;
+      border-radius:20px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .about-text h3{
+      color:#0d5b43;
+      margin-top:18px;
+      margin-bottom:8px;
+    }
+
+    .about-text ul{
+      padding-left:20px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:white;
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.08);
+      transition:0.3s;
+      text-align:center;
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+    }
+
+    .card h3{
+      color:#0d5b43;
+      margin:20px 0 10px;
+    }
+
+    .card-icon{
+      width:80px;
+      height:80px;
+      background:#0d5b43;
+      border-radius:50%;
+      margin:auto;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:white;
+      font-size:2rem;
+    }
+
+    .news{
+      background:#ffffff;
+    }
+
+    .news-box{
+      background:#f8f8f8;
+      padding:45px;
+      border-radius:25px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.06);
+    }
+
+    .news-box h3{
+      color:#0d5b43;
+      margin-bottom:18px;
+      font-size:2rem;
+    }
+
+    .news-box p{
+      margin-bottom:18px;
+      text-align:justify;
+    }
+
+    .quote{
+      background:#0d5b43;
+      color:white;
+      padding:22px;
+      border-left:6px solid #ffd34d;
+      border-radius:12px;
+      margin-top:20px;
+      font-style:italic;
+    }
+
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+    }
+
+    .gallery-grid img{
+      width:100%;
+      border-radius:20px;
+      box-shadow:0 8px 22px rgba(0,0,0,0.12);
+      transition:0.3s;
+      object-fit:cover;
+    }
+
+    .gallery-grid img:hover{
+      transform:scale(1.03);
+    }
+
+    .contact-box{
+      background:#0d5b43;
+      color:white;
+      padding:45px;
+      border-radius:25px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .contact-box h3{
+      margin-bottom:20px;
+      color:#ffd34d;
+      font-size:2rem;
+    }
+
+    .contact-item{
+      margin-bottom:15px;
+    }
+
+    iframe{
+      width:100%;
+      height:300px;
+      border:none;
+      border-radius:20px;
+    }
+
+    footer{
+      background:#08392b;
+      color:white;
+      text-align:center;
+      padding:28px;
+    }
+
+    @media(max-width:900px){
+      .about-container,
+      .contact-box{
+        grid-template-columns:1fr;
+      }
+
+      .hero-text h2{
+        font-size:3rem;
+      }
+
+      header{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="logo-pku.jpg" alt="Logo Muhammadiyah">
+
+    <div class="logo-text">
+      <h1>RS PKU Muhammadiyah Gombong</h1>
+      <p>Melayani dengan Hati, Sehat untuk Umat</p>
+    </div>
+  </div>
+
+  <nav>
+    <ul>
+      <li><a href="#home">Beranda</a></li>
+      <li><a href="#profil">Profil</a></li>
+      <li><a href="#materi">Materi</a></li>
+      <li><a href="#berita">Berita</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h2>KAMPANYE SOSIAL <span>SIAGA SELAMAT</span></h2>
+
+    <p>
+      Edukasi keselamatan dan kesiapsiagaan kesehatan untuk masyarakat bersama RS PKU Muhammadiyah Gombong melalui program BHD, PPI, APAR, dan Evakuasi Darurat.
+    </p>
+
+    <div class="btn-group">
+      <a href="#berita" class="btn">Lihat Kegiatan</a>
+      <a href="#galeri" class="btn">Galeri Kampanye</a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <img src="https://suaramuhammadiyah.id/read/pelayanan-prima-cek-kesehatan-holding-rs-pku-muhammadiyah-gombong" alt="Kampanye Kesehatan">
+  </div>
+</section>
+
+<section id="profil">
+  <div class="section-title">
+    <h2>Profil Perusahaan</h2>
+    <p>Rumah Sakit PKU Muhammadiyah Gombong</p>
+  </div>
+
+  <div class="about-container">
+    <img src="gedung-pku.jpg" alt="Rumah Sakit">
+
+    <div class="about-text">
+      <p>
+        RS PKU Muhammadiyah Gombong merupakan institusi pelayanan kesehatan yang bergerak di bidang jasa layanan medis dan kesehatan masyarakat.
+      </p>
+
+      <h3>Visi</h3>
+      <p>
+        Menjadi rumah sakit unggulan yang profesional, islami, dan terpercaya dalam memberikan pelayanan kesehatan.
+      </p>
+
+      <h3>Misi</h3>
+      <ul>
+        <li>Memberikan pelayanan kesehatan yang bermutu dan aman.</li>
+        <li>Mengembangkan SDM yang kompeten dan berakhlak islami.</li>
+        <li>Meningkatkan edukasi dan pemberdayaan kesehatan masyarakat.</li>
+      </ul>
+
+      <h3>Struktur Organisasi</h3>
+      <p>
+        Direktur → Kepala Bidang Pelayanan Medis → Kepala Bidang Keperawatan → Penunjang Medis → Administrasi dan Humas.
+      </p>
+
+      <h3>Bidang Usaha</h3>
+      <p>
+        Pelayanan jasa kesehatan, pelayanan medis, dan edukasi kesehatan masyarakat.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="materi">
+  <div class="section-title">
+    <h2>Materi Kampanye</h2>
+    <p>Edukasi keselamatan dan kesehatan masyarakat</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">❤</div>
+      <h3>BHD</h3>
+      <p>Bantuan Hidup Dasar untuk penanganan henti napas dan henti jantung.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🧼</div>
+      <h3>PPI</h3>
+      <p>Pencegahan dan Pengendalian Infeksi melalui kebersihan dan penggunaan APD.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🔥</div>
+      <h3>APAR</h3>
+      <p>Edukasi penggunaan Alat Pemadam Api Ringan dengan metode PASS/PATATS.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🚨</div>
+      <h3>Evakuasi</h3>
+      <p>Prosedur evakuasi darurat untuk keselamatan pasien dan masyarakat.</p>
+    </div>
+  </div>
+</section>
+
+<section class="news" id="berita">
+  <div class="section-title">
+    <h2>Berita Kampanye</h2>
+    <p>Pengembangan dari press release tugas 1</p>
+  </div>
+
+  <div class="news-box">
+    <h3>RS PKU Muhammadiyah Gombong Gelar Kampanye Sosial “Siaga Selamat”</h3>
+
+    <p>
+      RS PKU Muhammadiyah Gombong meluncurkan kampanye sosial bertajuk “Siaga Selamat” sebagai upaya meningkatkan kesadaran masyarakat terhadap pentingnya keselamatan, penanganan kegawatdaruratan, serta pencegahan risiko kesehatan di lingkungan sekitar.
+    </p>
+
+    <p>
+      Kampanye ini melibatkan seluruh tenaga kesehatan dan pegawai rumah sakit melalui edukasi langsung, penyuluhan kesehatan, simulasi sederhana, dan penyebaran informasi digital.
+    </p>
+
+    <p>
+      Materi utama mencakup edukasi Bantuan Hidup Dasar (BHD), Pencegahan dan Pengendalian Infeksi (PPI), penggunaan APAR, dan prosedur evakuasi darurat.
+    </p>
+
+    <div class="quote">
+      “Kampanye Siaga Selamat bertujuan memberikan pemahaman kepada masyarakat tentang tindakan awal dalam situasi darurat serta pentingnya menjaga keselamatan dan kesehatan secara preventif.”
+    </div>
+  </div>
+</section>
+
+<section id="galeri">
+  <div class="section-title">
+    <h2>Galeri Kampanye</h2>
+    <p>Brosur dan dokumentasi kegiatan komunikasi perusahaan</p>
+  </div>
+
+  <div class="gallery-grid">
+    <img src="TUGAS2FSIK4308-044884933.png" alt="Brosur Kampanye">
+
+    <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1200&auto=format&fit=crop" alt="Kegiatan Edukasi">
+
+    <img src="kamar-pku.jpg" alt="Kegiatan Rumah Sakit">
+  </div>
+</section>
+
+<section id="kontak">
+  <div class="section-title">
+    <h2>Kontak Kami</h2>
+    <p>Hubungi RS PKU Muhammadiyah Gombong</p>
+  </div>
+
+  <div class="contact-box">
+    <div>
+      <h3>Informasi Kontak</h3>
+
+      <div class="contact-item">
+        📍 Jl. Yos Sudarso No. 461, Gombong, Kebumen
+      </div>
+
+      <div class="contact-item">
+        ☎ (0287) 471780
+      </div>
+
+      <div class="contact-item">
+        ✉ pkumuh_gombong@yahoo.co.id
+      </div>
+
+      <div class="contact-item">
+        🌐 Instagram: @pkugombong
+      </div>
+    </div>
+
+    <div>
+      <iframe src="https://maps.google.com/maps?q=gombong&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 RS PKU Muhammadiyah Gombong | Kampanye Sosial Siaga Selamat</p>
+</footer>
+
+</body>
+</html>
